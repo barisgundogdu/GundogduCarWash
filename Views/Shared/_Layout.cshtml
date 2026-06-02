@@ -1,0 +1,92 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Gündoğdu Premium Oto Yıkama</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/GundogduCarWash.styles.css" asp-append-version="true" />
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark custom-navbar shadow-sm sticky-top">
+            <div class="container">
+                <a class="navbar-brand fw-bold" asp-controller="Home" asp-action="Index">
+                    Gündoğdu Premium Oto Yıkama
+                </a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar"
+                        aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="mainNavbar">
+                    <ul class="navbar-nav ms-auto align-items-lg-center">
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Home" asp-action="Index">Ana Sayfa</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Appointment" asp-action="Create">Randevu Al</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Admin" asp-action="Index">Admin Panel</a>
+                        </li>
+
+                        @if (Context.Session.GetString("IsAdmin") == "true")
+                        {
+                            <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+                                <a class="btn btn-danger rounded-3 px-3 fw-semibold" asp-controller="Auth" asp-action="Logout">
+                                    Çıkış Yap
+                                </a>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+                                <a class="btn btn-warning rounded-3 px-3 fw-semibold" asp-controller="Auth" asp-action="Login">
+                                    Admin Giriş
+                                </a>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main role="main">
+        @RenderBody()
+    </main>
+
+    <footer class="footer-section text-white mt-5">
+        <div class="container py-4">
+            <div class="row g-4 align-items-center">
+                <div class="col-md-6">
+                    <h5 class="fw-bold mb-2">Gündoğdu Premium Oto Yıkama</h5>
+                    <p class="mb-0 text-white-50">
+                        Büyükçekmece'de profesyonel oto yıkama ve premium araç bakım hizmetleri.
+                    </p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <div class="mb-2">
+                        <a class="footer-link" href="/">Ana Sayfa</a>
+                        <a class="footer-link ms-3" href="/Appointment/Create">Randevu</a>
+                        <a class="footer-link ms-3" href="/Admin">Admin</a>
+                    </div>
+                    <small class="text-white-50">&copy; 2026 - Gündoğdu Premium Oto Yıkama</small>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/905326381636" target="_blank" class="whatsapp-float" title="WhatsApp ile ulaş">
+        W
+    </a>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

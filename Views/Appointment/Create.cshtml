@@ -1,0 +1,137 @@
+@model GundogduCarWash.Models.Appointment
+
+@{
+    ViewData["Title"] = "Randevu Oluştur";
+}
+
+<section class="hero-mini text-white">
+    <div class="container py-5 text-center">
+        <h1 class="display-5 fw-bold">Randevu Oluştur</h1>
+        <p class="lead mb-0">Aracınız için hızlı ve kolay şekilde randevu oluşturun.</p>
+    </div>
+</section>
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-9">
+            <div class="card custom-card shadow-lg border-0 rounded-4">
+                <div class="card-body p-4 p-md-5">
+                    <div class="text-center mb-4">
+                        <h2 class="fw-bold mb-2">Online Randevu Formu</h2>
+                        <p class="text-muted mb-0">
+                            Lütfen bilgilerinizi eksiksiz doldurun. Randevunuz sisteme kaydedilecektir.
+                        </p>
+                    </div>
+
+                    @if (TempData["SuccessMessage"] != null)
+                    {
+                        <div class="alert alert-success rounded-3">
+                            @TempData["SuccessMessage"]
+                        </div>
+                    }
+
+                    <form asp-action="Create" method="post">
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label asp-for="FullName" class="form-label fw-semibold">Ad Soyad</label>
+                                <input asp-for="FullName" class="form-control form-control-lg rounded-3" placeholder="Ad Soyad giriniz" />
+                                <span asp-validation-for="FullName" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="Phone" class="form-label fw-semibold">Telefon</label>
+                                <input asp-for="Phone" class="form-control form-control-lg rounded-3" placeholder="05xx xxx xx xx" />
+                                <span asp-validation-for="Phone" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="VehicleType" class="form-label fw-semibold">Araç Tipi</label>
+                                <select asp-for="VehicleType" class="form-select form-select-lg rounded-3">
+                                    <option value="">Seçiniz</option>
+                                    <option>Binek</option>
+                                    <option>SUV</option>
+                                    <option>Ticari</option>
+                                    <option>Pikap</option>
+                                </select>
+                                <span asp-validation-for="VehicleType" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="ServiceType" class="form-label fw-semibold">Hizmet Tipi</label>
+                                <select asp-for="ServiceType" class="form-select form-select-lg rounded-3">
+                                    <option value="">Seçiniz</option>
+                                    <option>Oto Yıkama</option>
+                                    <option>Detaylı İç/Dış Yıkama</option>
+                                    <option>Pasta Cila</option>
+                                    <option>Seramik Kaplama</option>
+                                    <option>Susuz Motor Temizliği</option>
+                                    <option>Reçine/Demir Tozu Temizliği</option>
+                                </select>
+                                <span asp-validation-for="ServiceType" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="AppointmentDate" class="form-label fw-semibold">Randevu Tarihi</label>
+                                <input asp-for="AppointmentDate" type="date" class="form-control form-control-lg rounded-3" />
+                                <span asp-validation-for="AppointmentDate" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="AppointmentTime" class="form-label fw-semibold">Randevu Saati</label>
+                                <input asp-for="AppointmentTime" type="time" class="form-control form-control-lg rounded-3" />
+                                <span asp-validation-for="AppointmentTime" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-12">
+                                <label asp-for="Note" class="form-label fw-semibold">Not</label>
+                                <textarea asp-for="Note" class="form-control rounded-3" rows="5" placeholder="Eklemek istediğiniz not varsa yazabilirsiniz"></textarea>
+                                <span asp-validation-for="Note" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <div class="d-grid mt-4">
+                            <button type="submit" class="btn btn-primary btn-lg rounded-3 fw-semibold">
+                                Randevu Gönder
+                            </button>
+                        </div>
+                    </form>
+
+                    <div class="row g-3 mt-4">
+                        <div class="col-md-4">
+                            <div class="info-box text-center">
+                                <h6 class="fw-bold mb-1">Çalışma Saatleri</h6>
+                                <p class="mb-0 text-muted">09:00 - 19:30</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="info-box text-center">
+                                <h6 class="fw-bold mb-1">Telefon</h6>
+                                <p class="mb-0 text-muted">0532 638 16 36</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="info-box text-center">
+                                <h6 class="fw-bold mb-1">Konum</h6>
+                                <p class="mb-0 text-muted">Büyükçekmece / İstanbul</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-4">
+                <a href="https://wa.me/905326381636" target="_blank" class="btn btn-success btn-lg rounded-3 px-4">
+                    WhatsApp ile Ulaş
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

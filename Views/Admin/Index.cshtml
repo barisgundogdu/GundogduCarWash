@@ -1,0 +1,243 @@
+@model List<GundogduCarWash.Models.Appointment>
+
+@{
+    ViewData["Title"] = "Admin Panel";
+}
+
+<section class="admin-hero text-white">
+    <div class="container py-5">
+        <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-3">
+            <div>
+                <h1 class="display-6 fw-bold mb-2">Admin Panel</h1>
+                <p class="mb-0 text-white-50">Randevuları görüntüle, filtrele, detaylarını incele ve yönet.</p>
+            </div>
+            <div class="d-flex flex-wrap gap-2">
+                <a href="/Appointment/Create" class="btn btn-warning btn-lg rounded-3 fw-semibold">
+                    Yeni Randevu
+                </a>
+                <a href="/" class="btn btn-outline-light btn-lg rounded-3 fw-semibold">
+                    Siteye Dön
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="container py-5">
+    @if (Model != null && Model.Any())
+    {
+        <div class="row g-4 mb-4">
+            <div class="col-md-6 col-lg-3">
+                <div class="dashboard-stat-card shadow-sm">
+                    <div class="small text-muted mb-2">Toplam Randevu</div>
+                    <div class="display-6 fw-bold">@Model.Count</div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="dashboard-stat-card shadow-sm">
+                    <div class="small text-muted mb-2">Bekleyen</div>
+                    <div class="display-6 fw-bold text-warning">@Model.Count(x => x.Status == "Bekliyor")</div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="dashboard-stat-card shadow-sm">
+                    <div class="small text-muted mb-2">Onaylanan</div>
+                    <div class="display-6 fw-bold text-success">@Model.Count(x => x.Status == "Onaylandı")</div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="dashboard-stat-card shadow-sm">
+                    <div class="small text-muted mb-2">İptal Edilen</div>
+                    <div class="display-6 fw-bold text-danger">@Model.Count(x => x.Status == "İptal")</div>
+                </div>
+            </div>
+        </div>
+    }
+
+    <div class="card shadow-lg border-0 rounded-4 admin-table-card">
+        <div class="card-body p-4">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-3">
+                <div>
+                    <h3 class="fw-bold mb-1">Randevu Listesi</h3>
+                    <p class="text-muted mb-0">Sistemde kayıtlı tüm randevular burada listelenir.</p>
+                </div>
+                <div>
+                    <a href="/Appointment/Create" class="btn btn-primary rounded-3 px-4">
+                        Randevu Ekle
+                    </a>
+                </div>
+            </div>
+
+            <form method="get" asp-action="Index" class="admin-filter-box mb-4">
+                <div class="row g-3">
+                    <div class="col-lg-4">
+                        <label class="form-label fw-semibold">Ara</label>
+                        <input type="text"
+                               name="searchTerm"
+                               value="@ViewBag.SearchTerm"
+                               class="form-control rounded-3"
+                               placeholder="Ad, telefon, araç tipi, hizmet tipi..." />
+                    </div>
+
+                    <div class="col-lg-3">
+                        <label class="form-label fw-semibold">Durum</label>
+                        <select name="statusFilter" class="form-select rounded-3">
+                            <option value="">Tümü</option>
+                            <option value="Bekliyor" selected="@(ViewBag.StatusFilter == "Bekliyor")">Bekliyor</option>
+                            <option value="Onaylandı" selected="@(ViewBag.StatusFilter == "Onaylandı")">Onaylandı</option>
+                            <option value="İptal" selected="@(ViewBag.StatusFilter == "İptal")">İptal</option>
+                        </select>
+                    </div>
+
+                    <div class="col-lg-3">
+                        <label class="form-label fw-semibold">Tarih</label>
+                        <input type="date"
+                               name="dateFilter"
+                               value="@ViewBag.DateFilter"
+                               class="form-control rounded-3" />
+                    </div>
+
+                    <div class="col-lg-2 d-flex align-items-end">
+                        <div class="d-grid w-100 gap-2">
+                            <button type="submit" class="btn btn-dark rounded-3">Filtrele</button>
+                            <a href="/Admin" class="btn btn-outline-secondary rounded-3">Temizle</a>
+                        </div>
+                    </div>
+                </div>
+            </form>
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle admin-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Ad Soyad</th>
+                            <th>Telefon</th>
+                            <th>Araç Tipi</th>
+                            <th>Hizmet Tipi</th>
+                            <th>Tarih</th>
+                            <th>Saat</th>
+                            <th>Durum</th>
+                            <th>Detay</th>
+                            <th>İşlem</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model != null && Model.Any())
+                        {
+                            @foreach (var item in Model)
+                            {
+                                var modalId = $"detailModal_{item.Id}";
+
+                                <tr>
+                                    <td class="fw-semibold">@item.Id</td>
+                                    <td>@item.FullName</td>
+                                    <td>@item.Phone</td>
+                                    <td>@item.VehicleType</td>
+                                    <td>@item.ServiceType</td>
+                                    <td>@item.AppointmentDate.ToString("dd.MM.yyyy")</td>
+                                    <td>@item.AppointmentTime</td>
+                                    <td>
+                                        @if (item.Status == "Onaylandı")
+                                        {
+                                            <span class="badge rounded-pill bg-success px-3 py-2">@item.Status</span>
+                                        }
+                                        else if (item.Status == "İptal")
+                                        {
+                                            <span class="badge rounded-pill bg-danger px-3 py-2">@item.Status</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge rounded-pill bg-warning text-dark px-3 py-2">@item.Status</span>
+                                        }
+                                    </td>
+                                    <td>
+                                        <button type="button"
+                                                class="btn btn-outline-primary btn-sm rounded-3"
+                                                data-bs-toggle="modal"
+                                                data-bs-target="#@modalId">
+                                            Gör
+                                        </button>
+
+                                        <div class="modal fade" id="@modalId" tabindex="-1" aria-hidden="true">
+                                            <div class="modal-dialog modal-dialog-centered">
+                                                <div class="modal-content rounded-4 border-0 shadow">
+                                                    <div class="modal-header border-0 pb-0">
+                                                        <h5 class="modal-title fw-bold">Randevu Detayı</h5>
+                                                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Kapat"></button>
+                                                    </div>
+                                                    <div class="modal-body pt-3">
+                                                        <div class="detail-item"><strong>ID:</strong> @item.Id</div>
+                                                        <div class="detail-item"><strong>Ad Soyad:</strong> @item.FullName</div>
+                                                        <div class="detail-item"><strong>Telefon:</strong> @item.Phone</div>
+                                                        <div class="detail-item"><strong>Araç Tipi:</strong> @item.VehicleType</div>
+                                                        <div class="detail-item"><strong>Hizmet Tipi:</strong> @item.ServiceType</div>
+                                                        <div class="detail-item"><strong>Tarih:</strong> @item.AppointmentDate.ToString("dd.MM.yyyy")</div>
+                                                        <div class="detail-item"><strong>Saat:</strong> @item.AppointmentTime</div>
+                                                        <div class="detail-item"><strong>Durum:</strong> @item.Status</div>
+                                                        <div class="detail-item"><strong>Oluşturulma:</strong> @item.CreatedDate.ToString("dd.MM.yyyy HH:mm")</div>
+                                                        <div class="detail-item">
+                                                            <strong>Not:</strong>
+                                                            @if (string.IsNullOrWhiteSpace(item.Note))
+                                                            {
+                                                                <span class="text-muted"> Not bulunmuyor.</span>
+                                                            }
+                                                            else
+                                                            {
+                                                                <span> @item.Note</span>
+                                                            }
+                                                        </div>
+                                                    </div>
+                                                    <div class="modal-footer border-0 pt-0">
+                                                        <button type="button" class="btn btn-secondary rounded-3" data-bs-dismiss="modal">Kapat</button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="d-grid gap-2 admin-action-buttons">
+                                            <form asp-action="UpdateStatus" method="post">
+                                                @Html.AntiForgeryToken()
+                                                <input type="hidden" name="id" value="@item.Id" />
+                                                <input type="hidden" name="status" value="Onaylandı" />
+                                                <button type="submit" class="btn btn-success btn-sm rounded-3 w-100">
+                                                    Onayla
+                                                </button>
+                                            </form>
+
+                                            <form asp-action="UpdateStatus" method="post">
+                                                @Html.AntiForgeryToken()
+                                                <input type="hidden" name="id" value="@item.Id" />
+                                                <input type="hidden" name="status" value="İptal" />
+                                                <button type="submit" class="btn btn-warning btn-sm rounded-3 w-100">
+                                                    İptal Et
+                                                </button>
+                                            </form>
+
+                                            <form asp-action="Delete" method="post" onsubmit="return confirm('Bu randevuyu silmek istediğine emin misin?');">
+                                                @Html.AntiForgeryToken()
+                                                <input type="hidden" name="id" value="@item.Id" />
+                                                <button type="submit" class="btn btn-danger btn-sm rounded-3 w-100">
+                                                    Sil
+                                                </button>
+                                            </form>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="10" class="text-center py-5">
+                                    <div class="text-muted">Filtreye uygun randevu bulunmuyor.</div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
